@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111225">
+  <title>Smart Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-theme="dark">
+  <main class="app-shell">
+    <section class="calculator-card">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Smart Calculator">
+          <span class="brand-icon">▦</span>
+          <span>Smart <b>Calculator</b></span>
+        </a>
+        <div class="top-actions">
+          <button class="icon-btn" id="historyToggle" aria-label="تاریخچه" title="تاریخچه">◷</button>
+          <button class="icon-btn active" id="settingsToggle" aria-label="تنظیمات" title="تنظیمات">⚙</button>
+        </div>
+      </header>
+
+      <section class="display" aria-live="polite">
+        <div class="expression" id="expression"></div>
+        <div class="result" id="result">0</div>
+        <div class="display-hint" id="displayHint">آماده محاسبه</div>
+      </section>
+
+      <section class="keypad" aria-label="کلیدهای ماشین حساب">
+        <button class="key utility" data-action="clear">AC</button>
+        <button class="key utility" data-action="sign">±</button>
+        <button class="key utility" data-action="percent">%</button>
+        <button class="key operator" data-value="÷">÷</button>
+
+        <button class="key" data-value="7">7</button>
+        <button class="key" data-value="8">8</button>
+        <button class="key" data-value="9">9</button>
+        <button class="key operator" data-value="×">×</button>
+
+        <button class="key" data-value="4">4</button>
+        <button class="key" data-value="5">5</button>
+        <button class="key" data-value="6">6</button>
+        <button class="key operator" data-value="−">−</button>
+
+        <button class="key" data-value="1">1</button>
+        <button class="key" data-value="2">2</button>
+        <button class="key" data-value="3">3</button>
+        <button class="key operator" data-value="+">+</button>
+
+        <button class="key zero" data-value="0">0</button>
+        <button class="key" data-action="decimal">.</button>
+        <button class="key equals" data-action="equals">=</button>
+      </section>
+      <footer class="footer-note">
+        <span>⌨ پشتیبانی از صفحه‌کلید</span><i></i>
+        <span>◐ سه پوسته قابل انتخاب</span><i></i>
+        <span>⚡ سریع و واکنش‌گرا</span>
+      </footer>
+    </section>
+
+    <aside class="side-panel" id="sidePanel" aria-label="پنل کناری">
+      <div class="panel-heading">
+        <div><span class="panel-icon">⚙</span><h2 id="panelTitle">تنظیمات</h2></div>
+        <button class="close-btn" id="panelClose" aria-label="بستن">×</button>
+      </div>
+      <nav class="panel-tabs">
+        <button class="tab active" data-tab="themes">◉ پوسته‌ها</button>
+        <button class="tab" data-tab="history">◷ تاریخچه</button>
+      </nav>
+
+      <section class="panel-content" id="themesTab">
+        <h3>انتخاب پوسته</h3>
+        <p class="panel-subtitle">با انتخاب هر گزینه، ظاهر ماشین‌حساب فوراً تغییر می‌کند.</p>
+        <button class="theme-option selected" data-theme-choice="dark">
+          <span class="theme-preview preview-dark"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="theme-copy"><strong>Modern Dark</strong><small>تیره و مدرن</small></span>
+          <span class="radio-mark">✓</span>
+        </button>
+        <button class="theme-option" data-theme-choice="glass">
+          <span class="theme-preview preview-glass"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="theme-copy"><strong>Glassmorphism</strong><small>شفاف و شیشه‌ای</small></span>
+          <span class="radio-mark">✓</span>
+        </button>
+        <button class="theme-option" data-theme-choice="light">
+          <span class="theme-preview preview-light"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="theme-copy"><strong>Light Mode</strong><small>روشن و مینیمال</small></span>
+          <span class="radio-mark">✓</span>
+        </button>
+        <button class="theme-option" data-theme-choice="retro">
+          <span class="theme-preview preview-retro"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="theme-copy"><strong>Retro Classic</strong><small>کلاسیک و نوستالژیک</small></span>
+          <span class="radio-mark">✓</span>
+        </button>
+        <div class="quick-options">
+          <h3>تنظیمات سریع</h3>
+          <label class="switch-row"><span>نمایش تاریخچه</span><input id="historySwitch" type="checkbox" checked><span class="switch"></span></label>
+        </div>
+      </section>
+
+      <section class="panel-content history-content hidden" id="historyTab">
+        <div class="history-head"><h3>آخرین محاسبات</h3><button id="clearHistory" class="text-btn">پاک کردن</button></div>
+        <div id="historyList" class="history-list"><p class="empty-history">هنوز محاسبه‌ای انجام نشده است.</p></div>
+      </section>
+    </aside>
+    <div class="panel-backdrop" id="backdrop"></div>
+  </main>
+      <footer class="creator-footer">
+    <div class="credit"><small>Designed &amp; Developed by</small><strong>Hasan Mahmoodi</strong></div>
+    <div class="socials">
+    <a class="linkedin" href="https://www.linkedin.com/in/hasan-mahmoodi-19a109376" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM8.34 18H5.67V9.4h2.67ZM7 8.23a1.55 1.55 0 1 1 .02-3.1 1.55 1.55 0 0 1-.02 3.1ZM18.34 18h-2.67v-4.19c0-1-.02-2.28-1.39-2.28-1.39 0-1.6 1.08-1.6 2.2V18h-2.67V9.4h2.56v1.18h.04a2.8 2.8 0 0 1 2.52-1.39c2.7 0 3.21 1.78 3.21 4.1Z"/></svg></a>
+    <a class="github" href="https://github.com/HsNMh5961" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.59 1.21 3.22.93.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.27-2.6 5.21-5.08 5.49.4.35.75 1.02.75 2.06v3.08c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg></a>
+    </div><small class="copyright">© 2026 Smart Calculator</small>
+    </footer></section>
+  <script src="./script.js"></script>
+</body>
+</html>
